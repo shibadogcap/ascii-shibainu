@@ -1,0 +1,48 @@
+{
+  "name": "ascii-shibainu",
+  "version": "0.1.0",
+  "description": "Zero-dependency 3D SDF ASCII Shiba Inu canvas engine with Tokyo solar/lunar ephemeris, lunar age, live weather, and Astro static-site Web Component.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/types/element.d.ts",
+      "import": "./dist/element.js"
+    },
+    "./astro": "./astro/AsciiShiba.astro",
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "import": "./src/react.tsx"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "astro",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.types.json",
+    "build:lib": "node build.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

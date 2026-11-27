@@ -1,0 +1,117 @@
+---
+/**
+ * Drop-in Astro component for static sites (`output: "static"`).
+ * Zero framework integrations required (no React/Vue/Svelte), SSR-safe,
+ * supports arbitrary resolution, IntersectionObserver auto-pause,
+ * `prefers-reduced-motion`, and Astro View Transitions (`<ClientRouter />`).
+ */
+import type {
+  BackgroundStyle,
+  ShibaBehavior,
+  ShibaCoat,
+  ShibaStyle,
+  ShibaTheme,
+} from "../src/types";
+import type { WeatherOption } from "../src/weather";
+
+export interface Props {
+  /** Time-of-day theme ("auto" uses live Tokyo sun/moon altitude). */
+  theme?: ShibaTheme;
+  /** Optional calendar date ("YYYY-MM-DD") for solar path & lunar age calculation. */
+  date?: string;
+  /** Optional clock time ("HH:MM" or ISO-8601) in JST. */
+  time?: string;
+  /** Weather mode ("auto" fetches live Tokyo weather via Open-Meteo). */
+  weather?: WeatherOption;
+  /** Independent background style ("scenic" | "minimal" | "line" | "none"). */
+  bgStyle?: BackgroundStyle;
+  /** Independent Shiba drawing style ("full" | "shaded" | "silhouette" | "skeleton"). */
+  shibaStyle?: ShibaStyle;
+  /** Coat color ("aka" | "kuro" | "shiro" | "goma"). */
+  coat?: ShibaCoat;
+  /** Initial behavior ("trot" | "sit" | "nap" | "stretch" | "sniff"). */
+  behavior?: ShibaBehavior;
+  /** ASCII cell height in px or "auto" to adapt to any canvas size. */
+  cellHeight?: number | "auto";
+  /** Explicit logical width in CSS px (optional; omit for responsive container width). */
+  width?: number;
+  /** Explicit logical height in CSS px (optional; omit for responsive container height). */
+  height?: number;
+  /** Optional device pixel ratio override. */
+  dpr?: number;
+  /** Render a single settled frame. */
+  still?: boolean;
+  /** Enable click-to-fetch ball and click-to-pet interaction. */
+  pointer?: boolean;
+  /** Pause automatically when scrolled off-screen or tab is hidden (default: true). */
+  pauseWhenHidden?: boolean;
+  /** Respect OS `prefers-reduced-motion: reduce` (default: true). */
+  respectReducedMotion?: boolean;
+  /** Deterministic PRNG seed. */
+  seed?: number;
+  /** Custom latitude (default: Tokyo 35.6762). */
+  lat?: number;
+  /** Custom longitude (default: Tokyo 139.6503). */
+  lon?: number;
+  /** Additional CSS class names for sizing (e.g. `w-full h-[360px]`). */
+  class?: string;
+  /** Inline CSS style string. */
+  style?: string;
+  /** Accessible label for the canvas. */
+  ariaLabel?: string;
+}
+
+const {
+  theme = "auto",
+  date,
+  time,
+  weather = "auto",
+  bgStyle = "scenic",
+  shibaStyle = "full",
+  coat = "aka",
+  behavior,
+  cellHeight = "auto",
+  width,
+  height,
+  dpr,
+  still = false,
+  pointer = true,
+  pauseWhenHidden = true,
+  respectReducedMotion = true,
+  seed,
+  lat,
+  lon,
+  class: className = "",
+  style = "width: 100%; height: 360px;",
+  ariaLabel = "Animated ASCII Shiba Inu",
+} = Astro.props;
+---
+
+<ascii-shiba
+  class={className}
+  style={style}
+  aria-label={ariaLabel}
+  theme={theme}
+  date={date}
+  time={time}
+  weather={weather}
+  bg-style={bgStyle}
+  shiba-style={shibaStyle}
+  coat={coat}
+  behavior={behavior}
+  cell-height={String(cellHeight)}
+  width={width !== undefined ? String(width) : undefined}
+  height={height !== undefined ? String(height) : undefined}
+  dpr={dpr !== undefined ? String(dpr) : undefined}
+  still={still ? "true" : undefined}
+  pointer={pointer ? "true" : "false"}
+  pause-when-hidden={pauseWhenHidden ? "true" : "false"}
+  respect-reduced-motion={respectReducedMotion ? "true" : "false"}
+  seed={seed !== undefined ? String(seed) : undefined}
+  lat={lat !== undefined ? String(lat) : undefined}
+  lon={lon !== undefined ? String(lon) : undefined}
+></ascii-shiba>
+
+<script>
+  import "../src/element";
+</script>
