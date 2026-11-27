@@ -23,6 +23,7 @@ export declare class ShibaEngine implements ShibaController {
     private bgStyle;
     private pointerEnabled;
     private still;
+    private maxFps;
     private contain;
     private environmentEnabled;
     private cellHeightOption;

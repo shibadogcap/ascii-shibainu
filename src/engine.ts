@@ -109,6 +109,7 @@ export class ShibaEngine implements ShibaController {
   private bgStyle: BackgroundStyle;
   private pointerEnabled: boolean;
   private still: boolean;
+  private maxFps: number;
   private contain: boolean;
   private environmentEnabled: boolean;
   private cellHeightOption: number | "auto";
@@ -206,6 +207,7 @@ export class ShibaEngine implements ShibaController {
     this.fadeFromPalette = this.activePalette;
     this.fadeToPalette = this.activePalette;
     this.still = options.still ?? prefersReduced;
+    this.maxFps = options.maxFps && options.maxFps > 0 ? options.maxFps : 60;
     this.syncAstronomyAndTheme(true, true);
 
     this.stage = options.shibaStyle ?? options.stage ?? "full";
@@ -733,9 +735,14 @@ export class ShibaEngine implements ShibaController {
   private startLoop(): void {
     if (this.rafId !== null || this.destroyed || this.isEffectivelyPaused()) return;
     this.lastFrameTs = performance.now();
+    const minFrameMs = 1000 / this.maxFps - 1;
     const tick = (now: number) => {
       if (this.destroyed || this.isEffectivelyPaused()) {
         this.rafId = null;
+        return;
+      }
+      if (now - this.lastFrameTs < minFrameMs) {
+        this.rafId = requestAnimationFrame(tick);
         return;
       }
       const dt = Math.min(0.05, Math.max(0.001, (now - this.lastFrameTs) / 1000));

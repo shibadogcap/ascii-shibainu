@@ -91,6 +91,8 @@ export interface ShibaEngineOptions {
   height?: number;
   /** Optional device pixel ratio override (default: `min(2, window.devicePixelRatio)`). */
   dpr?: number;
+  /** Upper bound on the render frame rate (default: 60). */
+  maxFps?: number;
   /** Automatically pause rendering when scrolled off-screen or tab is hidden (default: true). */
   pauseWhenHidden?: boolean;
   /** Automatically fall back to a settled still frame when `prefers-reduced-motion: reduce` is enabled (default: true). */
